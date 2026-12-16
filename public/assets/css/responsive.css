@@ -1,0 +1,493 @@
+/* ==========================================================================
+   Venture Studio Capital — Responsive Breakpoint Overrides
+   Mobile (<768px), Tablet (768-991px), Desktop (>=992px), Pin Tier (>=1100 & >=700h)
+   ========================================================================== */
+
+/* ---------- Pin Tier (>=1100px wide AND >=700px tall) ---------- */
+@media (min-width: 1100px) and (min-height: 700px) {
+  html:not(.reduced-motion) .process-stage {
+    min-height: min(640px, calc(100svh - var(--header-h) - var(--space-6)));
+  }
+
+  html:not(.reduced-motion) .team-stage {
+    min-height: min(680px, calc(100svh - var(--header-h) - var(--space-6)));
+  }
+
+  html:not(.reduced-motion) .why-stage {
+    min-height: min(680px, calc(100svh - var(--header-h) - var(--space-6)));
+  }
+}
+
+/* ---------- Below Pin Tier (<1100px OR <700px tall): Unpinned Fallbacks ---------- */
+@media (max-width: 1099.98px), (max-height: 699.98px) {
+  /* Section 07: vertical rail list */
+  .process-arc-wrap {
+    display: none;
+  }
+
+  .process-list-wrap {
+    padding-left: var(--space-5);
+  }
+
+  .process-mobile-rail {
+    display: block;
+    position: absolute;
+    left: 6px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--color-border);
+  }
+
+  .process-mobile-rail__fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-brand-blue);
+    transform-origin: top center;
+    transform: scaleY(0);
+  }
+
+  .process-steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .process-card {
+    min-height: auto;
+  }
+
+  /* Section 09: native scroll-snap carousel */
+  .team-desktop-col {
+    display: none;
+  }
+
+  .team-members-list {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-3);
+    min-height: auto;
+  }
+
+  .team-member-card {
+    display: block;
+    flex: 0 0 88%;
+    scroll-snap-align: start;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-soft);
+  }
+
+  .team-member-card__mobile-img {
+    display: block;
+  }
+
+  .team-member-bio {
+    max-width: none;
+  }
+
+  /* Section 10: photo then native scroll-snap carousel */
+  .why-photo-wrap {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin-bottom: var(--space-5);
+  }
+
+  .why-cards-grid {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: 0;
+    padding-inline: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-3);
+  }
+
+  .why-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border);
+  }
+
+  .why-carousel-controls {
+    display: flex;
+  }
+}
+
+/* Reduced motion fallback for Team & Why on all widths */
+html.reduced-motion .team-desktop-col {
+  display: none;
+}
+
+html.reduced-motion .team-members-list {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-3);
+  min-height: auto;
+}
+
+html.reduced-motion .team-member-card {
+  display: block;
+  flex: 0 0 min(380px, 88%);
+  scroll-snap-align: start;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-soft);
+}
+
+html.reduced-motion .team-member-card__mobile-img {
+  display: block;
+}
+
+html.reduced-motion .why-photo-wrap {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin-bottom: var(--space-5);
+}
+
+html.reduced-motion .why-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 0;
+  padding-inline: 0;
+  overflow: visible;
+}
+
+/* ---------- Below Large Desktop (<1200px) ---------- */
+@media (max-width: 1199.98px) {
+  .header-phone-pill {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .header-phone-icon-desktop {
+    display: none;
+  }
+}
+
+/* ---------- Tablet & Below (<992px) ---------- */
+@media (max-width: 991.98px) {
+  .site-nav,
+  .header-actions-desktop {
+    display: none;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding-top: calc(var(--header-h) + var(--space-6));
+    padding-bottom: var(--space-7);
+  }
+
+  .cluster-stage-wrap {
+    max-width: 600px;
+    margin-inline: auto;
+    margin-top: var(--space-6);
+  }
+
+  /* Section 04 About: no sticky */
+  .about-desktop-visual {
+    display: none;
+  }
+
+  .about-mobile-visual {
+    display: block;
+  }
+
+  .about-panel {
+    min-height: auto;
+    opacity: 1;
+    padding-left: var(--space-5);
+    padding-block: var(--space-4);
+  }
+
+  /* Section 05 Loans */
+  .loan-card__inner {
+    min-height: 400px;
+    padding: var(--space-6);
+    gap: var(--space-5);
+  }
+
+  /* Section 06 Numbers: 2x2 grid above portrait */
+  .stats-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+
+  .stat-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .stat-row__figure {
+    flex: none;
+  }
+
+  .stats-portrait {
+    aspect-ratio: 16 / 10;
+    margin-top: var(--space-4);
+  }
+
+  /* Section 08 CTA */
+  .cta-card {
+    padding: var(--space-6);
+  }
+
+  .cta-visual-stage {
+    aspect-ratio: 16 / 10;
+    margin-top: var(--space-5);
+  }
+
+  /* Section 11 Businesses */
+  .business-card {
+    width: 280px;
+  }
+
+  .businesses-pause-wrap {
+    position: static;
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-5);
+  }
+
+  /* Section 12 FAQ */
+  .faq-sticky {
+    position: static;
+    margin-bottom: var(--space-6);
+  }
+
+  /* Section 13 Enquiry */
+  .enquiry-container {
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 992px) {
+  .header-actions-mobile {
+    display: none;
+  }
+}
+
+/* ---------- Mobile (<768px) ---------- */
+@media (max-width: 767.98px) {
+  body {
+    padding-bottom: calc(var(--mobile-bar-h) + var(--space-3));
+  }
+
+  .brand-logo-img {
+    height: 32px;
+  }
+
+  .mobile-bottom-bar {
+    display: flex;
+  }
+
+  .back-to-top {
+    bottom: calc(var(--mobile-bar-h) + var(--space-4));
+    right: var(--space-4);
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-ctas .btn-vsc {
+    width: 100%;
+  }
+
+  /* Hero cluster turns into horizontal scroll-snap row of 5 cards */
+  .cluster-stage-wrap {
+    margin-top: var(--space-6);
+  }
+
+  .cluster-stage {
+    aspect-ratio: auto;
+    display: flex;
+    gap: var(--space-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-block: var(--space-2) var(--space-4);
+    perspective: none;
+  }
+
+  .cluster-card {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    flex: 0 0 78%;
+    width: 78%;
+    min-height: 220px;
+    scroll-snap-align: start;
+    box-shadow: var(--shadow-card);
+  }
+
+  .cluster-card--a {
+    transform: none;
+  }
+
+  .cluster-card--e {
+    border-radius: var(--radius-md);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: var(--space-5);
+  }
+
+  .hero-motion-toggle {
+    display: none;
+  }
+
+  .hero-cluster-dots {
+    display: flex;
+  }
+
+  /* Section 03 Banks */
+  .bank-pill {
+    height: 56px;
+    padding-inline: var(--space-5);
+    font-size: var(--fs-body);
+  }
+
+  /* Section 05 Loan Stack */
+  .loan-card__inner {
+    grid-template-columns: 1fr;
+    min-height: 520px;
+    padding: var(--space-5);
+    gap: var(--space-5);
+  }
+
+  .loan-card__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .loan-card__ghost {
+    display: none;
+  }
+
+  /* Section 06 Numbers */
+  .stats-list {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .stat-row__figure {
+    flex: 0 0 38%;
+  }
+
+  .stats-portrait {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Section 08 CTA */
+  .cta-card {
+    padding: 28px;
+  }
+
+  .cta-card__actions {
+    flex-direction: column;
+  }
+
+  .cta-card__actions .btn-vsc {
+    width: 100%;
+  }
+
+  /* Section 09 Team */
+  .team-thumb-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  /* Section 10 Why reduced motion */
+  html.reduced-motion .why-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Section 11 Businesses */
+  .business-card {
+    width: 250px;
+    height: 176px;
+    padding: var(--space-5);
+  }
+
+  /* Section 12 FAQ */
+  .faq-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: var(--space-2);
+  }
+
+  .faq-trigger {
+    padding: 20px;
+    font-size: 17px;
+  }
+
+  .faq-panel__inner {
+    padding: 0 20px 20px;
+  }
+
+  /* Section 13 Enquiry */
+  .enquiry-container {
+    padding: 20px;
+  }
+
+  .enquiry-actions {
+    flex-direction: column;
+  }
+
+  .enquiry-actions .btn-vsc {
+    width: 100%;
+  }
+
+  .enquiry-form-card {
+    padding: var(--space-5);
+  }
+
+  /* Section 14 Footer mobile accordions */
+  .footer-col-title--desktop {
+    display: none;
+  }
+
+  .footer-accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding-block: var(--space-3);
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-transparent);
+    font-family: var(--font-display);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-semibold);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .footer-accordion-panel {
+    padding-top: var(--space-3);
+  }
+
+  .footer-accordion-panel[hidden] {
+    display: none;
+  }
+}

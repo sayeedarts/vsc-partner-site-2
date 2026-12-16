@@ -1,0 +1,6 @@
+{
+  "name": "Venture Studio Capital Partners",
+  "description": "Mumbai-based DSA and advisory firm helping business owners obtain collateral-free loans, working capital, project loans, loan takeovers, and equity funding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
